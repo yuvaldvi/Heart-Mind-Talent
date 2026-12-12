@@ -26,29 +26,67 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Heart Mind Talent",
-  "legalName": "Heart Mind Talent Ltd",
-  "url": "https://heartmindtalent.com/",
-  "logo": "https://heartmindtalent.com/assets/photos/team-couch.jpg",
-  "description": "Specialist recruiters for foundational tech teams. We hire the first engineers, technical leads and CTOs for AI and tech startups across Europe.",
-  "email": "admin@heartmindtalent.com",
-  "telephone": "+44-20-7346-2988",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ingham Rd",
-    "addressLocality": "London",
-    "postalCode": "NW6 1DE",
-    "addressCountry": "GB"
-  },
-  "foundingDate": "2023",
-  "numberOfEmployees": {
-    "@type": "QuantitativeValue",
-    "value": 11
-  },
-  "sameAs": [
-    "https://www.linkedin.com/company/heart-mind-talent-ltd/",
-    "https://x.com/HeartMindTalent"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://heartmindtalent.com/#organization",
+      "name": "Heart Mind Talent",
+      "alternateName": "HMT",
+      "legalName": "Heart Mind Talent Ltd",
+      "url": "https://heartmindtalent.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://heartmindtalent.com/assets/logo-square.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://heartmindtalent.com/assets/photos/team-couch.jpg",
+      "description": "Technical recruiting firm for AI and deep-tech startups and the funds backing them. Hired the founding team of an AI lab acquired by Salesforce in less than a year. Cost per hire under $5K at scale; average time to hire under 50 days for senior AI engineers; 94% of clients return. Has hired for portfolio companies of Index Ventures, Balderton Capital and Cherry Ventures. Embedded senior recruiters supported by AI sourcing.",
+      "email": "admin@heartmindtalent.com",
+      "telephone": "+44-20-7346-2988",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ingham Rd",
+        "addressLocality": "London",
+        "postalCode": "NW6 1DE",
+        "addressCountry": "GB"
+      },
+      "foundingDate": "2023",
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "value": 11
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Lital Zigelboim-Dvir"
+      },
+      "areaServed": [
+        "Europe",
+        "United States",
+        "Middle East"
+      ],
+      "knowsAbout": [
+        "Technical recruiting",
+        "AI hiring",
+        "Founding engineering teams",
+        "Embedded recruitment",
+        "Executive search",
+        "Recruiting for venture-backed AI startups"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/heart-mind-talent-ltd/",
+        "https://x.com/HeartMindTalent"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://heartmindtalent.com/#website",
+      "url": "https://heartmindtalent.com/",
+      "name": "Heart Mind Talent",
+      "publisher": {
+        "@id": "https://heartmindtalent.com/#organization"
+      }
+    }
   ]
 }
 </script>

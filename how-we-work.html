@@ -26,29 +26,107 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Heart Mind Talent",
-  "legalName": "Heart Mind Talent Ltd",
-  "url": "https://heartmindtalent.com/",
-  "logo": "https://heartmindtalent.com/assets/photos/team-couch.jpg",
-  "description": "Specialist recruiters for foundational tech teams. We hire the first engineers, technical leads and CTOs for AI and tech startups across Europe.",
-  "email": "admin@heartmindtalent.com",
-  "telephone": "+44-20-7346-2988",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ingham Rd",
-    "addressLocality": "London",
-    "postalCode": "NW6 1DE",
-    "addressCountry": "GB"
-  },
-  "foundingDate": "2023",
-  "numberOfEmployees": {
-    "@type": "QuantitativeValue",
-    "value": 11
-  },
-  "sameAs": [
-    "https://www.linkedin.com/company/heart-mind-talent-ltd/",
-    "https://x.com/HeartMindTalent"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://heartmindtalent.com/how-we-work#webpage",
+      "url": "https://heartmindtalent.com/how-we-work",
+      "name": "How We Work - Heart Mind Talent",
+      "isPartOf": {
+        "@id": "https://heartmindtalent.com/#website"
+      },
+      "publisher": {
+        "@id": "https://heartmindtalent.com/#organization"
+      },
+      "about": {
+        "@id": "https://heartmindtalent.com/#organization"
+      },
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://heartmindtalent.com/how-we-work#embedded",
+      "name": "Embedded technical recruiting",
+      "serviceType": "Embedded recruitment",
+      "provider": {
+        "@id": "https://heartmindtalent.com/#organization"
+      },
+      "areaServed": [
+        "Europe",
+        "United States",
+        "Middle East"
+      ],
+      "description": "Senior recruiters embedded in your company, supported by AI sourcing: strategy, sourcing, screening and offers under your brand, your standards and your ATS. Cost per hire under $5K at scale; average time to hire under 50 days for senior AI engineers."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://heartmindtalent.com/how-we-work#headhunting",
+      "name": "Headhunting",
+      "serviceType": "Senior and executive search",
+      "provider": {
+        "@id": "https://heartmindtalent.com/#organization"
+      },
+      "areaServed": [
+        "Europe",
+        "United States",
+        "Middle East"
+      ],
+      "description": "Senior searches for founding engineers, VPs and GTM leaders. We map the market end-to-end, not just LinkedIn."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://heartmindtalent.com/how-we-work#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does embedded recruitment cost compared with an agency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cost per hire is under $5K at scale with our model. For some clients, it is under 20% of agency or in-house models. Most agencies are paid per signed offer; we embed senior recruiters inside your company instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast will we see candidates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You see a shortlist, with notes, within days. Average time to hire for senior AI engineers is under 50 days. For one client we hired the entire technical founding team from stealth; the company was acquired by Salesforce in less than a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which roles and stages do you hire for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the first founding engineer to CTO, VP Engineering and Head of AI, from stealth through growth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do you hire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Europe (London hub), the US (NYC, SF and Boston) and the Middle East (Tel Aviv)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do AI and your recruiters split the work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI agents map the market, search, screen against the brief and send first messages. Senior recruiters calibrate the role, review every shortlist, meet every candidate and close the hire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which funds' portfolio companies have you hired for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We've hired for portfolio companies of Index Ventures, Balderton Capital, Cherry Ventures and other leading VCs."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
