@@ -80,6 +80,7 @@ function renderFooter() {
               <li><a href="testimonials.html">Testimonials</a></li>
               <li><a href="how-we-work.html">How We Work</a></li>
               <li><a href="insights.html">Insights</a></li>
+              <li><a href="jobs.html">Jobs</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
           </div>

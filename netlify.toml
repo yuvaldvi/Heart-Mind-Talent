@@ -28,3 +28,8 @@
   from = "/testimonials"
   to = "/testimonials.html"
   status = 200
+
+[[redirects]]
+  from = "/jobs"
+  to = "/jobs.html"
+  status = 200
