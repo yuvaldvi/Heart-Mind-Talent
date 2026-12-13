@@ -32,7 +32,9 @@
 [[redirects]]
   from = "/jobs"
   to = "/jobs.html"
+  status = 200
 
+[[redirects]]
   from = "/recruiters-ai-startups-london"
   to = "/recruiters-ai-startups-london.html"
   status = 200
