@@ -7,11 +7,35 @@ const FIELD_ROLE = "40626b29-6071-474d-9862-7ba35b343d0d"; // "Which role are yo
 const FIELD_LINKEDIN = "02d8cad3-8ed3-4b01-9a99-4be607864698"; // "LinkedIn URL"
 const MAX_BYTES = 4 * 1024 * 1024;
 const FALLBACK = "admin@heartmindtalent.com";
+const MAX_BODY = 6 * 1024 * 1024; // base64 of a 4 MB file plus the text fields
+
+// Only the roles listed on /jobs are accepted. Keep in sync with the data-apply titles in jobs.html.
+const ROLES = new Set([
+  "Tabular Researcher",
+  "Model Serving Engineer",
+  "Applied AI Engineer (Rust)",
+  "Forward Deployed Data Scientist",
+  "Forward Deployed Full-Stack Engineer / Lead",
+  "Head of AI",
+  "Staff Founding Engineer",
+  "Full-Stack Engineer",
+  "Deployment Strategist",
+  "Product Engineer / Backend Engineer",
+  "Founding Operator",
+  "Product Manager",
+  "Product Engineer / Product Builder",
+  "Product Engineer",
+  "Product Designer",
+  "Video Editor",
+]);
+
+// Requests must come from the site itself or one of its deploy previews.
+const ALLOWED_ORIGIN = /^https:\/\/((www\.)?heartmindtalent\.com|deploy-preview-\d+--heartmindtalent\.netlify\.app)$/;
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
+    headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff" },
   });
 
 const fail = (status, message) => json(status, { ok: false, error: message });
@@ -41,14 +65,24 @@ async function ashby(path, payload) {
 }
 
 export default async (req) => {
-  if (req.method !== "POST") return fail(405, "Method not allowed.");
+  if (req.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
+  const origin = req.headers.get("origin") || "";
+  if (!ALLOWED_ORIGIN.test(origin)) return fail(403, "Forbidden.");
+  if (!(req.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) return fail(415, "Invalid request.");
+  const declared = Number(req.headers.get("content-length") || 0);
+  if (declared > MAX_BODY) return fail(413, "Your CV is larger than 4 MB. Please attach a smaller file.");
   if (!process.env.ASHBY_API_KEY) {
     console.error("apply: ASHBY_API_KEY is not configured");
     return fail(500, "The form is not available right now. Please email " + FALLBACK + ".");
   }
 
   let body;
-  try { body = await req.json(); } catch (_) { return fail(400, "Invalid request."); }
+  try {
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return fail(413, "Your CV is larger than 4 MB. Please attach a smaller file.");
+    body = JSON.parse(raw);
+  } catch (_) { return fail(400, "Invalid request."); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return fail(400, "Invalid request.");
 
   // Honeypot: real people never see or fill this field. Pretend it worked.
   if (typeof body.website === "string" && body.website.trim() !== "") return json(200, { ok: true });
@@ -61,7 +95,7 @@ export default async (req) => {
 
   if (!name) return fail(400, "Please enter your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "Please enter a valid email address.");
-  if (!role) return fail(400, "Something went wrong with the role. Please reload the page and try again.");
+  if (!ROLES.has(role)) return fail(400, "Something went wrong with the role. Please reload the page and try again.");
   if (linkedin) {
     if (!/^https?:\/\//i.test(linkedin)) linkedin = "https://" + linkedin;
     try { new URL(linkedin); } catch (_) { return fail(400, "That LinkedIn link doesn't look right. You can leave it blank."); }
@@ -70,6 +104,7 @@ export default async (req) => {
   const f = body.file;
   if (!f || typeof f.data !== "string" || typeof f.name !== "string") return fail(400, "Please attach your CV (PDF, DOC or DOCX).");
   const bytes = Buffer.from(f.data, "base64");
+  if (f.data.length > MAX_BODY || !/^[A-Za-z0-9+/=]+$/.test(f.data)) return fail(400, "Please attach your CV again.");
   if (bytes.length === 0) return fail(400, "That file looks empty. Please attach your CV again.");
   if (bytes.length > MAX_BYTES) return fail(413, "Your CV is larger than 4 MB. Please attach a smaller file.");
   const filename = clean(f.name, 120).replace(/[^\w.\- ()]/g, "_") || "cv";
@@ -86,7 +121,7 @@ export default async (req) => {
       contentLength: bytes.length,
     });
     if (!h.data || !h.data.success) {
-      console.error("apply: createFileUploadHandle failed", h.status, JSON.stringify(h.data && h.data.errors));
+      console.error("apply: createFileUploadHandle failed", h.status, String(JSON.stringify(h.data && (h.data.errorInfo || h.data.errors))).slice(0, 300));
       return fail(502, generic);
     }
     const { url, fields, handle } = h.data.results;
@@ -114,7 +149,7 @@ export default async (req) => {
       utmData: { utm_source: "heartmindtalent.com", utm_campaign: role },
     });
     if (!s.data || !s.data.success) {
-      console.error("apply: applicationForm.submit failed", s.status, JSON.stringify(s.data && (s.data.errors || s.data.errorInfo)));
+      console.error("apply: applicationForm.submit failed", s.status, String(JSON.stringify(s.data && (s.data.errorInfo || s.data.errors))).slice(0, 300));
       return fail(502, generic);
     }
     return json(200, { ok: true });
@@ -124,4 +159,9 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/apply" };
+export const config = {
+  path: "/api/apply",
+  method: "POST",
+  // Per-IP limit, enforced by Netlify before the function runs: 5 submissions a minute.
+  rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ["ip", "domain"] },
+};
