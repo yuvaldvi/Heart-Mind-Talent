@@ -16,6 +16,8 @@ const ROLES = new Set([
   "Applied AI Engineer (Rust)",
   "Forward Deployed Data Scientist",
   "Forward Deployed Full-Stack Engineer / Lead",
+  "Forward Deployed Engineer",
+  "Senior Software Engineer",
   "Head of AI",
   "Staff Founding Engineer",
   "Full-Stack Engineer",
