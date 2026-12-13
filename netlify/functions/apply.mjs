@@ -40,6 +40,21 @@ const json = (status, body) =>
 
 const fail = (status, message) => json(status, { ok: false, error: message });
 
+// Second layer behind the platform rate limit: per-IP cap on submissions that reach the
+// applicant tracking system, kept in memory per warm function instance.
+const SUBMIT_WINDOW_MS = 10 * 60 * 1000;
+const SUBMIT_MAX = 5;
+const recent = new Map();
+function overLimit(ip) {
+  const now = Date.now();
+  const list = (recent.get(ip) || []).filter((t) => now - t < SUBMIT_WINDOW_MS);
+  if (list.length >= SUBMIT_MAX) { recent.set(ip, list); return true; }
+  list.push(now);
+  recent.set(ip, list);
+  if (recent.size > 5000) recent.clear();
+  return false;
+}
+
 function fileKind(bytes, filename) {
   const ext = (filename.split(".").pop() || "").toLowerCase();
   const head = bytes.subarray(0, 8);
@@ -64,7 +79,7 @@ async function ashby(path, payload) {
   return { status: res.status, data };
 }
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
   const origin = req.headers.get("origin") || "";
   if (!ALLOWED_ORIGIN.test(origin)) return fail(403, "Forbidden.");
@@ -110,6 +125,9 @@ export default async (req) => {
   const filename = clean(f.name, 120).replace(/[^\w.\- ()]/g, "_") || "cv";
   const contentType = fileKind(bytes, filename);
   if (!contentType) return fail(400, "Please attach your CV as a PDF, DOC or DOCX file.");
+
+  const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "unknown";
+  if (overLimit(ip)) return fail(429, "Too many applications from this connection. Please try again later, or email your CV to " + FALLBACK + ".");
 
   const generic = "Sorry, we couldn't send your application. Please try again, or email your CV to " + FALLBACK + ".";
   try {
