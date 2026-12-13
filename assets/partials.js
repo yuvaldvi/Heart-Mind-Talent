@@ -89,6 +89,20 @@ function renderFooter() {
             </ul>
           </div>
           <div class="footer-col">
+            <h5>Guides</h5>
+            <ul>
+              <li><a href="recruiters-ai-startups-london.html">AI startup recruiters in London</a></li>
+              <li><a href="recruiters-ai-startups-berlin.html">AI startup recruiters in Berlin</a></li>
+              <li><a href="recruiters-ai-startups-paris.html">AI startup recruiters in Paris</a></li>
+              <li><a href="founding-engineers-ai-startups-europe.html">Founding engineers for AI startups in Europe</a></li>
+              <li><a href="ai-sourcing-senior-recruiters.html">AI sourcing plus senior recruiters</a></li>
+              <li><a href="recruiting-vc-backed-ai-startups.html">Recruiting for VC-backed AI startups</a></li>
+              <li><a href="israeli-startups-hiring-in-europe.html">Israeli startups hiring in Europe</a></li>
+              <li><a href="embedded-recruiter-vs-agency.html">Embedded recruiter vs agency</a></li>
+              <li><a href="ml-engineer-hiring-guide.html">How to hire ML engineers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
             <h5>Contact</h5>
             <ul>
               <li><a href="mailto:admin@heartmindtalent.com">admin@heartmindtalent.com</a></li>

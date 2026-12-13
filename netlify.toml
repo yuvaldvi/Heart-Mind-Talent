@@ -34,6 +34,61 @@
   to = "/jobs.html"
   status = 200
 
+[[redirects]]
+  from = "/recruiters-ai-startups-london"
+  to = "/recruiters-ai-startups-london.html"
+  status = 200
+
+[[redirects]]
+  from = "/recruiters-ai-startups-berlin"
+  to = "/recruiters-ai-startups-berlin.html"
+  status = 200
+
+[[redirects]]
+  from = "/recruiters-ai-startups-paris"
+  to = "/recruiters-ai-startups-paris.html"
+  status = 200
+
+[[redirects]]
+  from = "/founding-engineers-ai-startups-europe"
+  to = "/founding-engineers-ai-startups-europe.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-sourcing-senior-recruiters"
+  to = "/ai-sourcing-senior-recruiters.html"
+  status = 200
+
+[[redirects]]
+  from = "/recruiting-vc-backed-ai-startups"
+  to = "/recruiting-vc-backed-ai-startups.html"
+  status = 200
+
+[[redirects]]
+  from = "/israeli-startups-hiring-in-europe"
+  to = "/israeli-startups-hiring-in-europe.html"
+  status = 200
+
+[[redirects]]
+  from = "/embedded-recruiter-vs-agency"
+  to = "/embedded-recruiter-vs-agency.html"
+  status = 200
+
+[[redirects]]
+  from = "/ml-engineer-hiring-guide"
+  to = "/ml-engineer-hiring-guide.html"
+  status = 200
+
+[[redirects]]
+  from = "/case-studies-scaling-an-ai-team-to-acquisition"
+  to = "/case-studies-scaling-an-ai-team-to-acquisition.html"
+  status = 200
+
+[[redirects]]
+  from = "/case-studies-stealth-to-series-a"
+  to = "/case-studies-stealth-to-series-a.html"
+  status = 200
+
 [functions]
   directory = "netlify/functions"
 
