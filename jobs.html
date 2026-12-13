@@ -4,19 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Open roles - Heart Mind Talent</title>
-<meta name="description" content="Open AI, engineering, product and design roles at companies Heart Mind Talent recruits for, in London, Zurich, the US and remote. Apply by email." />
+<meta name="description" content="Open AI, engineering, product and design roles at companies Heart Mind Talent recruits for, in London, Zurich, the US and remote. Apply through our application form." />
 <link rel="canonical" href="https://heartmindtalent.com/jobs" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Heart Mind Talent" />
 <meta property="og:title" content="Open roles - Heart Mind Talent" />
-<meta property="og:description" content="Open AI, engineering, product and design roles at companies Heart Mind Talent recruits for, in London, Zurich, the US and remote. Apply by email." />
+<meta property="og:description" content="Open AI, engineering, product and design roles at companies Heart Mind Talent recruits for, in London, Zurich, the US and remote. Apply through our application form." />
 <meta property="og:url" content="https://heartmindtalent.com/jobs" />
 <meta property="og:image" content="https://heartmindtalent.com/assets/photos/team-couch.jpg" />
 <meta property="og:image:width" content="1600" />
 <meta property="og:image:height" content="1067" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Open roles - Heart Mind Talent" />
-<meta name="twitter:description" content="Open AI, engineering, product and design roles at companies Heart Mind Talent recruits for, in London, Zurich, the US and remote. Apply by email." />
+<meta name="twitter:description" content="Open AI, engineering, product and design roles at companies Heart Mind Talent recruits for, in London, Zurich, the US and remote. Apply through our application form." />
 <meta name="twitter:image" content="https://heartmindtalent.com/assets/photos/team-couch.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,11 +39,34 @@
   .job__where { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .job__title { grid-area: title; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
   .job__desc { grid-area: desc; margin: 0; line-height: 1.6; max-width: 60ch; }
-  .job__apply { grid-area: apply; white-space: nowrap; }
+  .job__apply { grid-area: apply; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .job__apply .cta { white-space: nowrap; }
   @media (max-width: 900px) {
     .job { grid-template-columns: 1fr; grid-template-areas: "meta" "title" "desc" "apply"; }
-    .job__apply { justify-self: start; }
-  }
+    .job__apply { align-items: flex-start; }
+    }
+
+  /* Apply form */
+  .job__apply .cta { cursor: pointer; border: none; font: inherit; }
+  .apply-dialog { border: none; padding: 0; background: var(--bg); color: var(--ink); width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 30px 80px rgba(10,10,10,.28); }
+  .apply-dialog::backdrop { background: rgba(10,10,10,.55); }
+  .apply { padding: clamp(24px, 4vw, 44px); position: relative; }
+  .apply__close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--muted); padding: 6px 10px; }
+  .apply__close:hover { color: var(--ink); }
+  .apply__title { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; margin: 8px 0 24px; letter-spacing: -0.01em; }
+  .apply form { display: flex; flex-direction: column; gap: 22px; }
+  .apply .field input[readonly] { color: var(--ink); border-bottom-style: dashed; cursor: default; }
+  .apply .field input[type="file"] { font-size: 14px; padding: 10px 0 14px; }
+  .apply__note { font-size: 13px; color: var(--muted); margin: -8px 0 0; }
+  .apply__hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+  .apply__msg { margin: 0; font-size: 14.5px; line-height: 1.5; }
+  .apply__msg--error { color: #8a1f1f; }
+  .apply__msg a { border-bottom: 1px solid currentColor; }
+  .apply__actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .apply .cta[disabled] { opacity: .55; cursor: progress; transform: none; }
+  .apply__done { padding: 8px 0 4px; }
+  .apply__done p { line-height: 1.6; margin: 0 0 22px; }
+  @media (max-width: 560px) { .apply-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 20px); } }
 </style>
 <script type="application/ld+json">
 {
@@ -79,7 +102,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Tabular Researcher",
-  "description": "<p>Research role working on tabular data at a Series A AI company. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Research role working on tabular data at a Series A AI company. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#tabular-researcher.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -96,7 +119,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#tabular-researcher"
+    }
+  },
   "jobLocationType": "TELECOMMUTE",
   "applicantLocationRequirements": {
     "@type": "AdministrativeArea",
@@ -109,7 +139,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Model Serving Engineer",
-  "description": "<p>Model serving role at a Series A AI company. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Model serving role at a Series A AI company. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#model-serving-engineer.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -126,7 +156,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#model-serving-engineer"
+    }
+  },
   "jobLocationType": "TELECOMMUTE",
   "applicantLocationRequirements": {
     "@type": "AdministrativeArea",
@@ -139,7 +176,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Applied AI Engineer (Rust)",
-  "description": "<p>Applied AI engineering role, working in Rust, at a Series A AI company. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Applied AI engineering role, working in Rust, at a Series A AI company. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#applied-ai-engineer-rust.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -156,7 +193,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#applied-ai-engineer-rust"
+    }
+  },
   "jobLocationType": "TELECOMMUTE",
   "applicantLocationRequirements": {
     "@type": "AdministrativeArea",
@@ -169,7 +213,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Forward Deployed Data Scientist",
-  "description": "<p>Forward deployed data scientist role at a Series A AI company, open in the US or in Europe, including the UK. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Forward deployed data scientist role at a Series A AI company, open in the US or in Europe, including the UK. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#forward-deployed-data-scientist.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -186,7 +230,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#forward-deployed-data-scientist"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -206,7 +257,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Forward Deployed Full-Stack Engineer / Lead",
-  "description": "<p>Two openings at a Series A AI company: a forward deployed full-stack engineer and a full-stack lead. Both are US-based. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Two openings at a Series A AI company: a forward deployed full-stack engineer and a full-stack lead. Both are US-based. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#forward-deployed-full-stack.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -223,7 +274,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#forward-deployed-full-stack"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -238,7 +296,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Head of AI",
-  "description": "<p>Head of AI at a company based in Zurich. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Zurich-based company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Head of AI at a company based in Zurich. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Zurich-based company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#head-of-ai.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -255,7 +313,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#head-of-ai"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -271,7 +336,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Staff Founding Engineer",
-  "description": "<p>Staff-level founding engineer at a startup. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Startup. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Staff-level founding engineer at a startup. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Startup. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#staff-founding-engineer.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -288,7 +353,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#staff-founding-engineer"
+    }
+  },
   "jobLocationType": "TELECOMMUTE",
   "applicantLocationRequirements": {
     "@type": "AdministrativeArea",
@@ -301,7 +373,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Full-Stack Engineer",
-  "description": "<p>Full-stack engineering openings at a global music company in London. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Global music company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Full-stack engineering openings at a global music company in London. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Global music company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#full-stack-engineer-music.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -318,7 +390,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#full-stack-engineer-music"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -334,7 +413,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Deployment Strategist",
-  "description": "<p>Deployment Strategist role at a Series A AI company, based in the US. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Deployment Strategist role at a Series A AI company, based in the US. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: Series A AI company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#deployment-strategist.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -351,7 +430,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#deployment-strategist"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -366,7 +452,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Product Engineer / Backend Engineer",
-  "description": "<p>Two openings at a London startup: a Product Engineer and a Backend Engineer. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London startup. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Two openings at a London startup: a Product Engineer and a Backend Engineer. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London startup. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#product-backend-engineer-london-startup.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -383,7 +469,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#product-backend-engineer-london-startup"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -399,7 +492,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Founding Operator",
-  "description": "<p>Founding Operator at a London startup. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London startup. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Founding Operator at a London startup. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London startup. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#founding-operator.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -416,7 +509,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#founding-operator"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -432,7 +532,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Product Manager",
-  "description": "<p>Product Manager at a London company that is building out its product team. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London company building its product team. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Product Manager at a London company that is building out its product team. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London company building its product team. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#product-manager-london.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -449,7 +549,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#product-manager-london"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -465,7 +572,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Product Engineer / Product Builder",
-  "description": "<p>Two openings at a London company that is building out its product team: a Product Engineer and a Product Builder. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London company building its product team. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Two openings at a London company that is building out its product team: a Product Engineer and a Product Builder. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London company building its product team. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#product-engineer-builder-london.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -482,7 +589,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#product-engineer-builder-london"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -498,7 +612,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Product Engineer",
-  "description": "<p>Product Engineer at a company based in London. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London-based company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Product Engineer at a company based in London. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London-based company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#product-engineer-london.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -515,7 +629,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#product-engineer-london"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -531,7 +652,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Product Designer",
-  "description": "<p>Product Designer at a London media company. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London media company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Product Designer at a London media company. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London media company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#product-designer.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -548,7 +669,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#product-designer"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -564,7 +692,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Video Editor",
-  "description": "<p>Video Editor at a London media company. Email us and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London media company. Recruited by Heart Mind Talent. Apply by email to admin@heartmindtalent.com with the role in the subject line.</p>",
+  "description": "<p>Video Editor at a London media company. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p><p>Hiring company: London media company. Recruited by Heart Mind Talent. Apply through the application form at https://heartmindtalent.com/jobs#video-editor.</p>",
   "identifier": {
     "@type": "PropertyValue",
     "name": "Heart Mind Talent",
@@ -581,7 +709,14 @@
     "url": "https://heartmindtalent.com/",
     "logo": "https://heartmindtalent.com/assets/logo-square.png"
   },
-  "directApply": false,
+  "directApply": true,
+  "potentialAction": {
+    "@type": "ApplyAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://heartmindtalent.com/jobs#video-editor"
+    }
+  },
   "jobLocation": {
     "@type": "Place",
     "address": {
@@ -610,7 +745,7 @@
         Open roles <em>we're hiring for.</em>
       </h1>
       <p class="lede reveal" style="margin-top: clamp(32px, 4vw, 56px); max-width: 64ch;">
-        We recruit for AI and tech companies in London, across Europe and in the US. Roles are listed without the company name; we share it once we've spoken. To apply, email us your CV or LinkedIn with the role in the subject line.
+        We recruit for AI and tech companies in London, across Europe and in the US. Roles are listed without the company name; we share it once we've spoken. To apply, click Apply on any role and fill in the short form.
       </p>
     </div>
   </section>
@@ -624,139 +759,312 @@
             <span class="job__where">Series A AI company · Remote</span>
           </div>
           <h2 class="job__title">Tabular Researcher</h2>
-          <p class="job__desc">Research role working on tabular data at a Series A AI company. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Tabular%20Researcher%20%28Series%20A%20AI%20company%2C%20Remote%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Research role working on tabular data at a Series A AI company. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Tabular Researcher" data-apply-id="tabular-researcher">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="model-serving-engineer">
           <div class="job__meta">
             <span class="job__where">Series A AI company · Remote</span>
           </div>
           <h2 class="job__title">Model Serving Engineer</h2>
-          <p class="job__desc">Model serving role at a Series A AI company. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Model%20Serving%20Engineer%20%28Series%20A%20AI%20company%2C%20Remote%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Model serving role at a Series A AI company. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Model Serving Engineer" data-apply-id="model-serving-engineer">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="applied-ai-engineer-rust">
           <div class="job__meta">
             <span class="job__where">Series A AI company · Remote</span>
           </div>
           <h2 class="job__title">Applied AI Engineer (Rust)</h2>
-          <p class="job__desc">Applied AI engineering role, working in Rust, at a Series A AI company. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Applied%20AI%20Engineer%20%28Rust%29%20%28Series%20A%20AI%20company%2C%20Remote%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Applied AI engineering role, working in Rust, at a Series A AI company. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Applied AI Engineer (Rust)" data-apply-id="applied-ai-engineer-rust">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="forward-deployed-data-scientist">
           <div class="job__meta">
             <span class="job__where">Series A AI company · US or Europe (EU/UK)</span>
           </div>
           <h2 class="job__title">Forward Deployed Data Scientist</h2>
-          <p class="job__desc">Forward deployed data scientist role at a Series A AI company, open in the US or in Europe, including the UK. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Forward%20Deployed%20Data%20Scientist%20%28Series%20A%20AI%20company%2C%20US%20or%20Europe%20%28EU/UK%29%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Forward deployed data scientist role at a Series A AI company, open in the US or in Europe, including the UK. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Forward Deployed Data Scientist" data-apply-id="forward-deployed-data-scientist">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="forward-deployed-full-stack">
           <div class="job__meta">
             <span class="job__where">Series A AI company · US</span>
           </div>
           <h2 class="job__title">Forward Deployed Full-Stack Engineer / Lead</h2>
-          <p class="job__desc">Two openings at a Series A AI company: a forward deployed full-stack engineer and a full-stack lead. Both are US-based. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Forward%20Deployed%20Full-Stack%20Engineer%20/%20Lead%20%28Series%20A%20AI%20company%2C%20US%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Two openings at a Series A AI company: a forward deployed full-stack engineer and a full-stack lead. Both are US-based. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Forward Deployed Full-Stack Engineer / Lead" data-apply-id="forward-deployed-full-stack">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="head-of-ai">
           <div class="job__meta">
             <span class="job__where">Zurich-based company · Zurich</span>
           </div>
           <h2 class="job__title">Head of AI</h2>
-          <p class="job__desc">Head of AI at a company based in Zurich. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Head%20of%20AI%20%28Zurich-based%20company%2C%20Zurich%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Head of AI at a company based in Zurich. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Head of AI" data-apply-id="head-of-ai">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="staff-founding-engineer">
           <div class="job__meta">
             <span class="job__where">Startup · Remote</span>
           </div>
           <h2 class="job__title">Staff Founding Engineer</h2>
-          <p class="job__desc">Staff-level founding engineer at a startup. Remote. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Staff%20Founding%20Engineer%20%28Startup%2C%20Remote%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Staff-level founding engineer at a startup. Remote. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Staff Founding Engineer" data-apply-id="staff-founding-engineer">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="full-stack-engineer-music">
           <div class="job__meta">
             <span class="job__where">Global music company · London</span>
           </div>
           <h2 class="job__title">Full-Stack Engineer</h2>
-          <p class="job__desc">Full-stack engineering openings at a global music company in London. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Full-Stack%20Engineer%20%28Global%20music%20company%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Full-stack engineering openings at a global music company in London. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Full-Stack Engineer" data-apply-id="full-stack-engineer-music">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="deployment-strategist">
           <div class="job__meta">
             <span class="job__where">Series A AI company · US</span>
           </div>
           <h2 class="job__title">Deployment Strategist</h2>
-          <p class="job__desc">Deployment Strategist role at a Series A AI company, based in the US. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Deployment%20Strategist%20%28Series%20A%20AI%20company%2C%20US%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Deployment Strategist role at a Series A AI company, based in the US. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Deployment Strategist" data-apply-id="deployment-strategist">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="product-backend-engineer-london-startup">
           <div class="job__meta">
             <span class="job__where">London startup · London</span>
           </div>
           <h2 class="job__title">Product Engineer / Backend Engineer</h2>
-          <p class="job__desc">Two openings at a London startup: a Product Engineer and a Backend Engineer. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Product%20Engineer%20/%20Backend%20Engineer%20%28London%20startup%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Two openings at a London startup: a Product Engineer and a Backend Engineer. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Product Engineer / Backend Engineer" data-apply-id="product-backend-engineer-london-startup">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="founding-operator">
           <div class="job__meta">
             <span class="job__where">London startup · London</span>
           </div>
           <h2 class="job__title">Founding Operator</h2>
-          <p class="job__desc">Founding Operator at a London startup. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Founding%20Operator%20%28London%20startup%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Founding Operator at a London startup. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Founding Operator" data-apply-id="founding-operator">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="product-manager-london">
           <div class="job__meta">
             <span class="job__where">London company building its product team · London</span>
           </div>
           <h2 class="job__title">Product Manager</h2>
-          <p class="job__desc">Product Manager at a London company that is building out its product team. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Product%20Manager%20%28London%20company%20building%20its%20product%20team%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Product Manager at a London company that is building out its product team. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Product Manager" data-apply-id="product-manager-london">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="product-engineer-builder-london">
           <div class="job__meta">
             <span class="job__where">London company building its product team · London</span>
           </div>
           <h2 class="job__title">Product Engineer / Product Builder</h2>
-          <p class="job__desc">Two openings at a London company that is building out its product team: a Product Engineer and a Product Builder. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Product%20Engineer%20/%20Product%20Builder%20%28London%20company%20building%20its%20product%20team%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Two openings at a London company that is building out its product team: a Product Engineer and a Product Builder. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Product Engineer / Product Builder" data-apply-id="product-engineer-builder-london">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="product-engineer-london">
           <div class="job__meta">
             <span class="job__where">London-based company · London</span>
           </div>
           <h2 class="job__title">Product Engineer</h2>
-          <p class="job__desc">Product Engineer at a company based in London. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Product%20Engineer%20%28London-based%20company%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Product Engineer at a company based in London. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Product Engineer" data-apply-id="product-engineer-london">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="product-designer">
           <div class="job__meta">
             <span class="job__where">London media company · London</span>
           </div>
           <h2 class="job__title">Product Designer</h2>
-          <p class="job__desc">Product Designer at a London media company. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Product%20Designer%20%28London%20media%20company%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Product Designer at a London media company. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Product Designer" data-apply-id="product-designer">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
         <article class="job reveal" id="video-editor">
           <div class="job__meta">
             <span class="job__where">London media company · London</span>
           </div>
           <h2 class="job__title">Video Editor</h2>
-          <p class="job__desc">Video Editor at a London media company. Email us and we&#x27;ll share the company name and the full brief after a first call.</p>
-          <a class="cta job__apply" href="mailto:admin@heartmindtalent.com?subject=Application%3A%20Video%20Editor%20%28London%20media%20company%2C%20London%29">Apply by email <span class="cta__arrow">→</span></a>
+          <p class="job__desc">Video Editor at a London media company. Apply through our application form and we&#x27;ll share the company name and the full brief after a first call.</p>
+          <div class="job__apply">
+            <button class="cta" type="button" data-apply="Video Editor" data-apply-id="video-editor">Apply <span class="cta__arrow">→</span></button>
+          </div>
         </article>
       </div>
       <p class="reveal" style="margin-top: clamp(32px, 4vw, 48px); max-width: 64ch; color: var(--muted);">
-        Don't see your role? Email <a href="mailto:admin@heartmindtalent.com" style="border-bottom:1px solid var(--line);">admin@heartmindtalent.com</a> with what you're looking for and where you want to work.
+        Questions, or don't see your role? Email <a href="mailto:admin@heartmindtalent.com" style="border-bottom:1px solid var(--line);">admin@heartmindtalent.com</a> with what you're looking for and where you want to work.
       </p>
     </div>
   </section>
 
 </main>
 
+
+<dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-title">
+  <div class="apply">
+    <button class="apply__close" type="button" data-apply-close aria-label="Close">&times;</button>
+    <div id="apply-formwrap">
+      <span class="eyebrow">Apply</span>
+      <h2 class="apply__title" id="apply-title"></h2>
+      <form id="apply-form" novalidate>
+        <div class="field">
+          <label for="apply-role">Role</label>
+          <input id="apply-role" name="role" type="text" readonly />
+        </div>
+        <div class="field">
+          <label for="apply-name">Name</label>
+          <input id="apply-name" name="name" type="text" autocomplete="name" required maxlength="200" />
+        </div>
+        <div class="field">
+          <label for="apply-email">Email</label>
+          <input id="apply-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+        </div>
+        <div class="field">
+          <label for="apply-cv">CV (PDF, DOC or DOCX, up to 4 MB)</label>
+          <input id="apply-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+        </div>
+        <div class="field">
+          <label for="apply-linkedin">LinkedIn URL (optional)</label>
+          <input id="apply-linkedin" name="linkedin" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="linkedin.com/in/your-name" />
+        </div>
+        <div class="apply__hp" aria-hidden="true">
+          <label for="apply-website">Leave this field empty</label>
+          <input id="apply-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="apply__note">We share the hiring company's name on a first call.</p>
+        <p class="apply__msg apply__msg--error" id="apply-error" role="alert" hidden></p>
+        <div class="apply__actions">
+          <button class="cta" type="submit" id="apply-submit">Send application <span class="cta__arrow">→</span></button>
+        </div>
+      </form>
+    </div>
+    <div class="apply__done" id="apply-done" hidden>
+      <span class="eyebrow">Application sent</span>
+      <h2 class="apply__title">Thank you for applying</h2>
+      <p>We've received your application for <strong id="apply-done-role"></strong>. We'll be in touch if there's a good fit.</p>
+      <button class="cta" type="button" data-apply-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
 <div data-footer></div>
 <script src="assets/partials.js"></script>
+<script>
+(function () {
+  var dlg = document.getElementById('apply-dialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var form = document.getElementById('apply-form');
+  var wrap = document.getElementById('apply-formwrap');
+  var done = document.getElementById('apply-done');
+  var errEl = document.getElementById('apply-error');
+  var btn = document.getElementById('apply-submit');
+  var MAX = 4 * 1024 * 1024;
+  var EMAIL = 'admin@heartmindtalent.com';
+
+  function showError(html) { errEl.innerHTML = html; errEl.hidden = false; }
+  function open(role) {
+    form.reset();
+    errEl.hidden = true;
+    wrap.hidden = false; done.hidden = true;
+    btn.disabled = false;
+    document.getElementById('apply-title').textContent = role;
+    document.getElementById('apply-role').value = role;
+    dlg.showModal();
+  }
+  document.querySelectorAll('[data-apply]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b.getAttribute('data-apply')); });
+  });
+  dlg.querySelectorAll('[data-apply-close]').forEach(function (b) {
+    b.addEventListener('click', function () { dlg.close(); });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  // Deep link: /jobs#apply-<role id> opens that role's form.
+  function fromHash() {
+    var m = /^#apply-(.+)$/.exec(location.hash);
+    if (!m) return;
+    var b = document.querySelector('[data-apply-id="' + m[1].replace(/[^\w-]/g, '') + '"]');
+    if (b) b.click();
+  }
+  fromHash();
+
+  function readBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result).split(',')[1] || ''); };
+      r.onerror = function () { reject(r.error); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errEl.hidden = true;
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var file = form.cv.files[0];
+    if (!name) return showError('Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
+    if (!file) return showError('Please attach your CV (PDF, DOC or DOCX).');
+    if (!/\.(pdf|doc|docx)$/i.test(file.name)) return showError('Please attach your CV as a PDF, DOC or DOCX file.');
+    if (file.size > MAX) return showError('Your CV is larger than 4 MB. Please attach a smaller file.');
+    btn.disabled = true;
+    var label = btn.innerHTML;
+    btn.textContent = 'Sending…';
+    readBase64(file).then(function (data) {
+      return fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: name, email: email,
+          role: form.role.value,
+          linkedin: form.linkedin.value.trim(),
+          website: form.website.value,
+          file: { name: file.name, data: data }
+        })
+      });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok && j.ok, j: j }; });
+    }).then(function (r) {
+      if (r.ok) {
+        document.getElementById('apply-done-role').textContent = form.role.value;
+        wrap.hidden = true; done.hidden = false;
+      } else {
+        showError((r.j && r.j.error ? r.j.error.replace(/&/g, '&amp;').replace(/</g, '&lt;') : 'Sorry, something went wrong.') +
+          ' You can also email your CV to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+        btn.disabled = false; btn.innerHTML = label;
+      }
+    }).catch(function () {
+      showError('Sorry, we couldn\u2019t send your application. Please try again, or email your CV to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+      btn.disabled = false; btn.innerHTML = label;
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
