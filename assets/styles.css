@@ -176,6 +176,7 @@ p { text-wrap: pretty; }
   transition: background .2s, transform .2s;
 }
 .cta:hover { background: #2a2a2a; transform: translateY(-1px); }
+.cta.is-current { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
 .cta__arrow { display: inline-block; transition: transform .2s; }
 .cta:hover .cta__arrow { transform: translate(3px, 0); }
 

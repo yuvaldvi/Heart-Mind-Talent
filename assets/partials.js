@@ -7,11 +7,13 @@ const NAV = [
   { label: "Testimonials", href: "testimonials.html" },
   { label: "How We Work", href: "how-we-work.html" },
   { label: "Insights", href: "insights.html" },
-  { label: "Contact", href: "contact.html" },
+  { label: "Jobs", href: "jobs.html" },
 ];
 
 function currentPath() {
-  const p = location.pathname.split("/").pop() || "index.html";
+  // Clean URLs (/jobs) and file URLs (/jobs.html) both map to the file name.
+  let p = decodeURIComponent(location.pathname.split("/").pop() || "index.html");
+  if (!p.includes(".")) p += ".html";
   return p;
 }
 
@@ -19,6 +21,8 @@ function renderHeader() {
   const el = document.querySelector("[data-header]");
   if (!el) return;
   const cur = currentPath();
+  const contactCurrent = cur === "contact.html";
+  const contactCta = `<a href="contact.html" class="cta${contactCurrent ? " is-current" : ""}"${contactCurrent ? ' aria-current="page"' : ""}>Contact <span class="cta__arrow">→</span></a>`;
   el.innerHTML = `
     <header class="site-header">
       <div class="wrap site-header__inner">
@@ -26,8 +30,8 @@ function renderHeader() {
           <img src="assets/logo.png" alt="Heart Mind Talent" class="logo-img" />
         </a>
         <nav class="nav" aria-label="Primary">
-          ${NAV.map(n => `<a href="${n.href}" class="${cur===n.href?'active':''}">${n.label}</a>`).join("")}
-          <a href="contact.html#book" class="cta">Book a call <span class="cta__arrow">→</span></a>
+          ${NAV.map(n => `<a href="${n.href}" class="${cur===n.href?'active':''}"${cur===n.href?' aria-current="page"':''}>${n.label}</a>`).join("")}
+          ${contactCta}
         </nav>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span><span></span>
@@ -36,8 +40,8 @@ function renderHeader() {
     </header>
     <div class="mobile-menu" id="mobile-menu">
       <nav class="mobile-menu__nav" aria-label="Mobile">
-        ${NAV.map(n => `<a href="${n.href}" class="${cur===n.href?'active':''}">${n.label}</a>`).join("")}
-        <a href="contact.html#book" class="cta">Book a call <span class="cta__arrow">→</span></a>
+        ${NAV.map(n => `<a href="${n.href}" class="${cur===n.href?'active':''}"${cur===n.href?' aria-current="page"':''}>${n.label}</a>`).join("")}
+        ${contactCta}
       </nav>
     </div>
   `;
