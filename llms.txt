@@ -14,7 +14,7 @@
 
 ## Pages
 - [Home](https://heartmindtalent.com/)
-- [How we work, with FAQ](https://heartmindtalent.com/how-we-work)
+- [How we work](https://heartmindtalent.com/how-we-work)
 - [Case studies](https://heartmindtalent.com/case-studies)
 - [Case study: scaling an AI team to acquisition by SAP within a year](https://heartmindtalent.com/case-studies-scaling-an-ai-team-to-acquisition)
 - [Case study: exclusive recruiting partner from stealth to a $225M Series A](https://heartmindtalent.com/case-studies-stealth-to-series-a)
@@ -27,7 +27,7 @@
 - [Recruiting in Europe for Israeli startups](https://heartmindtalent.com/israeli-startups-hiring-in-europe)
 - [Embedded recruiter vs agency for seed and Series A startups](https://heartmindtalent.com/embedded-recruiter-vs-agency)
 - [How to hire ML engineers: a guide for AI startups](https://heartmindtalent.com/ml-engineer-hiring-guide)
-- [About](https://heartmindtalent.com/about)
+- [About, with FAQ and guides](https://heartmindtalent.com/about)
 - [Testimonials](https://heartmindtalent.com/testimonials)
 - [Insights](https://heartmindtalent.com/insights)
 - [Jobs](https://heartmindtalent.com/jobs): open AI, engineering, product and design roles at companies we recruit for (London, Zurich, the US and remote). Company names are shared after a first call. Apply by email to admin@heartmindtalent.com.
